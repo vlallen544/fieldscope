@@ -1,0 +1,8 @@
+.venv/
+.yolo/
+__pycache__/
+data/
+runs/
+*.pt
+.env
+.env.*

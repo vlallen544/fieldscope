@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171d13">
+  <title>FieldScope — Crop & Weed Scanner</title>
+  <link rel="icon" href="/static/photos/seedling.webp" type="image/webp">
+  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/garden.css">
+  <script src="/static/app.js?v=6" defer></script>
+  <script src="/static/garden.js" type="module"></script>
+</head>
+<body class="garden">
+  <div class="garden-story" id="garden-story">
+    <div class="canopy" aria-hidden="true"><img src="/static/photos/tree-canopy.webp" alt="" fetchpriority="high" width="1480" height="740"></div>
+    <div class="falling-leaves" aria-hidden="true"></div>
+    <header class="garden-header">
+      <div class="garden-bar" id="garden-bar">
+        <a class="brand" href="/" aria-label="FieldScope home"><span class="brand-mark" aria-hidden="true"></span>FieldScope<span class="brand-period">.</span></a>
+        <nav aria-label="Main navigation"><a href="#scanner">Scanner <span aria-hidden="true">↘</span></a></nav>
+        <span class="status" id="model-status" role="status">Checking model…</span>
+      </div>
+    </header>
+
+    <section class="garden-hero shell" aria-labelledby="title">
+      <div class="garden-copy">
+        <p class="garden-kicker">FARM SIMULATION</p>
+        <h1 id="title">See what’s<br><em>growing.</em></h1>
+        <p class="garden-description">Scan a close-up field photo to see which plants the model identifies as weeds.</p>
+        <div class="garden-cta">
+          <button class="primary-link" id="start-model" type="button"><span class="start-symbol" aria-hidden="true">▷</span><span id="start-label">Start model</span></button>
+          <a class="sample-link" href="#scanner">Open scanner <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="model-notice" id="model-notice" role="status" hidden></p>
+      </div>
+      <div id="plant-home" aria-hidden="true"><span></span></div>
+      <a href="#scanner" class="garden-scroll"><span aria-hidden="true">↓</span> Scroll to scan</a>
+    </section>
+
+    <main class="shell garden-scanner" id="scanner">
+      <div class="section-head">
+        <h2>Field scanner</h2>
+        <span class="local-note"><span aria-hidden="true"></span> Photos stay on this device</span>
+      </div>
+      {% include 'scanner.html' %}
+    </main>
+
+    <div id="specimen" class="specimen" aria-hidden="true">
+      <div class="specimen-glow"></div>
+      <img class="specimen-fallback" src="/static/photos/seedling.webp" alt="">
+      <canvas id="specimen-canvas"></canvas>
+    </div>
+  </div>
+  <footer class="shell footer"><span>FieldScope · Local farm simulation</span><a href="https://data.mendeley.com/datasets/nj4vtk4tt6/1" target="_blank" rel="noopener noreferrer">WeedCrop photos ↗</a></footer>
+</body>
+</html>

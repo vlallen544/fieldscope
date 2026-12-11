@@ -1,0 +1,48 @@
+    <div class="workspace">
+      <section class="card settings" aria-labelledby="upload-title" aria-busy="false">
+        <h3 id="upload-title">Choose a photo</h3>
+        <label class="drop-zone" id="drop-zone" for="image-file" tabindex="0">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong id="file-label">Drop a photo or browse</strong>
+          <span>JPG, PNG or WebP · up to 12 MB</span>
+        </label>
+        <input id="image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="samples" role="group" aria-label="Sample photos">
+          <div class="samples-heading"><span>Sample photos</span><span id="sample-name"></span></div>
+          <div class="sample-grid">
+            <button class="sample" data-photo="field-patch" data-name="Field patch" type="button" aria-pressed="false" title="Field patch" aria-label="Use field patch sample"><img src="/static/photos/field-patch.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="mixed-row" data-name="Mixed row" type="button" aria-pressed="false" title="Mixed row" aria-label="Use mixed row sample"><img src="/static/photos/mixed-row.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="crop-edge" data-name="Crop tray" type="button" aria-pressed="false" title="Crop tray" aria-label="Use crop tray sample"><img src="/static/photos/crop-edge.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="broadleaf-patch" data-name="Broadleaf patch" type="button" aria-pressed="false" title="Broadleaf patch" aria-label="Use broadleaf patch sample"><img src="/static/photos/broadleaf-patch.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="seedling-row" data-name="Seedling row" type="button" aria-pressed="false" title="Seedling row" aria-label="Use seedling row sample"><img src="/static/photos/seedling-row.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="field-edge" data-name="Field edge" type="button" aria-pressed="false" title="Field edge" aria-label="Use field edge sample"><img src="/static/photos/field-edge.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="dense-tray" data-name="Dense tray" type="button" aria-pressed="false" title="Dense tray" aria-label="Use dense tray sample"><img src="/static/photos/dense-tray.jpg" alt="" loading="lazy"></button>
+            <button class="sample" data-photo="young-crops" data-name="Young crops" type="button" aria-pressed="false" title="Young crops" aria-label="Use young crops sample"><img src="/static/photos/young-crops.jpg" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="options">
+          <div class="option-heading"><label for="confidence">Minimum confidence</label><output id="confidence-value" for="confidence">35%</output></div>
+          <input id="confidence" type="range" min="10" max="90" value="35">
+          <label class="checkbox"><input id="show-crops" type="checkbox"> Show crop boxes too</label>
+        </div>
+        <button class="scan" id="scan" type="button" disabled>Detect weeds <span aria-hidden="true">→</span></button>
+        <p id="notice" class="notice" role="status" hidden></p>
+      </section>
+      <div id="plant-dock" class="plant-dock" aria-hidden="true"><span></span></div>
+      <section class="card results" aria-labelledby="results-title" aria-busy="false">
+        <div class="results-header">
+          <div><h3 id="results-title">Detection results</h3><p id="summary" aria-live="polite">Your annotated photo will appear here.</p></div>
+          <a id="download" class="download" download="fieldscope-detections.jpg" hidden>Download <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="viewer">
+          <div class="empty" id="empty"><span class="viewfinder" aria-hidden="true"><i></i></span><strong>No image loaded</strong><span>Choose a field photo to begin.</span></div>
+          <img id="preview" alt="" hidden>
+        </div>
+        <div class="results-footer">
+          <div class="legend" aria-label="Box colors"><span class="weed-key">Weed</span><span class="crop-key">Crop</span></div>
+          <div class="image-switch" role="group" aria-label="Select image view" hidden>
+            <button id="original" type="button" aria-pressed="true">Original</button><button id="annotated" type="button" aria-pressed="false">Annotated</button>
+          </div>
+        </div>
+      </section>
+    </div>
